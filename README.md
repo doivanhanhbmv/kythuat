@@ -34,3 +34,15 @@
 - GitHub Pages là hosting công khai cho mã giao diện; không đưa dữ liệu nội bộ, mật khẩu, khóa bí mật hoặc thông tin nhạy cảm vào repository.
 - Nếu dữ liệu thiết bị/sự cố thuộc phạm vi nội bộ hoặc an ninh nhà ga, cần được đơn vị phụ trách CNTT/an toàn thông tin phê duyệt trước khi đưa lên dịch vụ cloud bên ngoài.
 - Bản hiện tại chưa có upload ảnh, báo cáo Excel, lịch bảo trì định kỳ hoặc màn hình quản trị tài khoản trong giao diện.
+
+## Ảnh kiểm tra thiết bị (bổ sung)
+- Chạy file `supabase/photos.sql` một lần trong Supabase > SQL Editor để tạo bảng `device_photos`, kho ảnh riêng tư `device-photos` và các quy tắc phân quyền.
+- Ảnh kiểm tra hằng ngày: tối đa 5 ảnh/thiết bị/ngày (giờ Việt Nam), tự xóa sau 00:00.
+- Ảnh hư hỏng: tối đa 2 ảnh/thiết bị, giữ đến khi thiết bị trở lại "Bình thường".
+- Cả Master và User đều được tải ảnh và báo hỏng.
+
+## Checklist kiểm tra hằng ngày (bổ sung)
+- Chạy `supabase/checklist.sql` một lần trong Supabase > SQL Editor (sau `photos.sql`).
+- Master cấu hình checklist riêng cho từng thiết bị (Đạt/Không đạt, nhập số có ngưỡng, ghi chú chữ).
+- Mỗi thiết bị kiểm tra 2 lần/ngày (Lần 1, Lần 2); phiếu lưu tên người thực hiện và giờ.
+- Master vào "Báo cáo tháng" để tải file Excel (.xlsx) theo tháng.

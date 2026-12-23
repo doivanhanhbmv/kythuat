@@ -23,6 +23,7 @@
       <div class="nav-heading">DANH MỤC THIẾT BỊ</div>
       <div id="categoryNav"></div>
       <button class="nav" data-view="faults">⚠ Báo hỏng</button>
+      <button class="nav hidden" id="reportNav" data-view="report">▤ Báo cáo tháng</button>
       <div class="sidebar-bottom"><span id="userLabel"></span><button id="logout">Đăng xuất</button></div>
     </aside>
     <main class="main">
@@ -40,6 +41,9 @@
       </section>
       <section id="detailView" class="view hidden"><div id="detail"></div></section>
       <section id="faultsView" class="view hidden"><div class="panel"><h3>Danh sách thiết bị cần xử lý</h3><div id="faultList"></div></div></section>
+      <section id="reportView" class="view hidden"><div class="panel"><h3>Báo cáo checklist theo tháng</h3>
+        <p class="muted">File Excel gồm: sheet <b>Tổng hợp</b> (mỗi dòng một phiếu), sheet <b>Hoàn thành</b> (số lần kiểm tra mỗi ngày của từng thiết bị) và mỗi thiết bị một sheet chi tiết thông số.</p>
+        <div class="toolbar"><input type="month" id="reportMonth" aria-label="Chọn tháng"><button class="primary" id="reportDownload" type="button">⬇ Tải file Excel (.xlsx)</button></div><div id="reportMsg" class="muted"></div></div></section>
     </main>
   </div>
   <dialog id="deviceDialog"><form id="deviceForm" method="dialog" class="dialog-form">
@@ -62,6 +66,23 @@
     <div class="actions"><button type="button" class="secondary" id="cancelStatus">Hủy</button><button class="primary" type="submit">Lưu cập nhật</button></div>
   </form></dialog>
   <dialog id="photoDialog" class="photo-dialog"><div class="photo-stage"><button type="button" class="lb-btn lb-close" id="photoClose" aria-label="Đóng">✕</button><button type="button" class="lb-btn lb-prev" id="photoPrev" aria-label="Ảnh trước">‹</button><img id="photoBig" alt="Ảnh phóng to"><button type="button" class="lb-btn lb-next" id="photoNext" aria-label="Ảnh sau">›</button><div id="photoCaption" class="lb-caption"></div></div></dialog>
+  <dialog id="checkDialog"><form id="checkForm" method="dialog" class="dialog-form ck-form">
+    <h3 id="ckTitle">Checklist</h3><div class="muted" id="ckSub"></div>
+    <div id="ckFields"></div>
+    <label for="ckName">Người thực hiện</label><input id="ckName" required>
+    <label for="ckNote">Ghi chú (không bắt buộc)</label><textarea id="ckNote"></textarea>
+    <div class="actions"><button type="button" class="secondary" id="ckCancel">Hủy</button><button class="primary" type="submit" id="ckSubmit">Lưu checklist</button></div>
+  </form></dialog>
+  <dialog id="logViewDialog"><div class="dialog-form ck-form"><h3 id="lvTitle"></h3><div class="muted" id="lvMeta"></div><div id="lvBody"></div>
+    <div class="actions"><button type="button" class="secondary hidden" id="lvDelete">Xóa phiếu</button><button type="button" class="primary" id="lvClose">Đóng</button></div></div></dialog>
+  <dialog id="cfgDialog"><form id="cfgForm" method="dialog" class="dialog-form cfg-form">
+    <h3 id="cfgTitle">Cấu hình checklist</h3>
+    <p class="muted">Mỗi thiết bị có checklist riêng. Ngưỡng tối thiểu/tối đa (nếu có) dùng để tự báo “Không đạt” khi số đo ngoài khoảng cho phép.</p>
+    <div id="cfgRows"></div>
+    <div class="cfg-tools"><button type="button" class="secondary" id="cfgAdd">＋ Thêm hạng mục</button><button type="button" class="secondary" id="cfgTemplate">Tạo từ mẫu theo danh mục</button></div>
+    <div class="actions"><button type="button" class="secondary" id="cfgCancel">Hủy</button><button class="primary" type="submit" id="cfgSave">Lưu checklist</button></div>
+  </form></dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script><script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="config.js"></script><script src="app.js"></script><script src="checklist.js"></script>
 </body></html>
