@@ -154,6 +154,7 @@ async function openDetail(id){
   if(error)alert(error.message);
   $("detail").innerHTML=`<div class="detail-card"><div class="detail-head"><div><div class="muted">${safe(d.code)} · ${safe(d.category)}</div><h2>${safe(d.name)}</h2><span class="pill ${statusClass(d.status)}">${safe(d.status)}</span></div>${isMaster()?'<button class="secondary" id="editDevice">Sửa thông tin</button>':""}</div>
   <div class="detail-grid"><div class="field"><small>Mô tả thiết bị</small><b>${safe(d.description||"Chưa cập nhật")}</b></div><div class="field"><small>Vị trí</small><b>${safe(d.location||"Chưa cập nhật")}</b></div><div class="field"><small>Ngày báo hỏng hiện tại</small><b>${d.status==="Hư hỏng"&&d.fault_since?safe(new Date(d.fault_since).toLocaleString("vi-VN")):"Không có"}</b></div><div class="field"><small>Nhân viên quản lý</small><b>${safe(d.manager||"Chưa phân công")}</b></div></div>
+  ${documentsSectionHTML()}
   ${checklistSectionHTML()}
   <div class="photo-section"><div class="photo-head"><h3>Ảnh kiểm tra hôm nay <span class="count" id="dailyPhotoCount"></span></h3><div><button class="secondary" id="dailyBtn" type="button">＋ Tải ảnh lên</button><input id="dailyInput" type="file" accept="image/*" multiple hidden></div></div><p class="muted">Tối đa 5 ảnh mỗi ngày. Ảnh cũ tự động xóa sau 00:00.</p><div id="dailyPhotos" class="photo-grid"><p class="muted">Đang tải ảnh...</p></div></div>
   ${d.status!=="Bình thường"?`<div class="photo-section fault"><div class="photo-head"><h3>Ảnh hư hỏng <span class="count" id="faultPhotoCount"></span></h3><div><button class="secondary" id="faultBtn" type="button">＋ Tải ảnh lên</button><input id="faultInput" type="file" accept="image/*" multiple hidden></div></div><p class="muted">Tối đa 2 ảnh. Ảnh được giữ đến khi thiết bị trở lại Bình thường.</p><div id="faultPhotos" class="photo-grid"><p class="muted">Đang tải ảnh...</p></div></div>`:""}
@@ -161,7 +162,7 @@ async function openDetail(id){
   <h3>Lịch sử hư hỏng và xử lý</h3>${(events||[]).map(e=>`<div class="history-item"><b>${safe(e.status)} · ${new Date(e.created_at).toLocaleString("vi-VN")}</b><p>${safe(e.note)}</p><small class="muted">Nhân viên: ${safe(e.actor_name||"")}</small></div>`).join("")||"<p class='muted'>Chưa có lịch sử.</p>"}</div>`;
   $("detail").querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>openStatusDialog(d,b.dataset.status));
   if(isMaster()&&$("editDevice"))$("editDevice").onclick=()=>fillDeviceForm(d);
-  show("detail","Chi tiết thiết bị");renderNav();bindPhotoUI(d);loadPhotos(d);loadChecklist(d);
+  show("detail","Chi tiết thiết bị");renderNav();bindPhotoUI(d);loadPhotos(d);loadChecklist(d);loadDocuments(d);
 }
 function openStatusDialog(d,status){$("statusDeviceId").value=d.id;$("newStatus").value=status;$("eventDate").value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);$("eventNote").value="";$("eventManager").value=d.manager||profile.full_name||currentUser.email;$("eventPhotos").value="";togglePhotoField();$("statusDialog").showModal();}
 function togglePhotoField(){$("faultPhotoField").classList.toggle("hidden",$("newStatus").value!=="Hư hỏng");}
